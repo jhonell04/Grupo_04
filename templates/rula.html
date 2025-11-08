@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis RULA - Evaluación Ergonómica</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/rula.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <a href="/" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            <span>Volver</span>
+        </a>
+        <h1>📸 Análisis Ergonómico con RULA</h1>
+        <div class="header-actions">
+            <button class="help-btn" onclick="showHelp()">
+                <i class="fas fa-question-circle"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content-rula">
+        <!-- Upload Section -->
+        <div class="upload-section">
+            <div class="upload-container">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Sube una imagen de perfil</h3>
+                    <p>Formatos permitidos: JPG, JPEG, PNG • Límite: 16MB</p>
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                    <button class="upload-btn" onclick="document.getElementById('imageInput').click()">
+                        <i class="fas fa-folder-open"></i>
+                        Seleccionar Imagen
+                    </button>
+                </div>
+                
+                <div class="preview-container" id="previewContainer" style="display: none;">
+                    <h4>📷 Vista Previa</h4>
+                    <div class="preview-image">
+                        <img id="previewImg" src="" alt="Vista previa">
+                    </div>
+                    <div class="preview-actions">
+                        <button class="btn-secondary" onclick="clearPreview()">
+                            <i class="fas fa-times"></i>
+                            Cambiar Imagen
+                        </button>
+                        <button class="btn-primary" onclick="analyzeImage()">
+                            <i class="fas fa-play"></i>
+                            Analizar Postura
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Section -->
+        <div class="loading-section" id="loadingSection" style="display: none;">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+            </div>
+            <h3>Analizando postura...</h3>
+            <p>Procesando imagen con MediaPipe y generando análisis con IA</p>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <!-- Score Summary -->
+            <div class="score-summary">
+                <div class="score-card">
+                    <div class="score-number" id="finalScore">-</div>
+                    <div class="score-label">Puntuación Final</div>
+                    <div class="score-level" id="scoreLevel">-</div>
+                </div>
+                <div class="score-breakdown">
+                    <div class="score-item">
+                        <span class="score-label">Grupo A</span>
+                        <span class="score-value" id="scoreA">-</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Grupo B</span>
+                        <span class="score-value" id="scoreB">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Results Table -->
+            <div class="results-table-container">
+                <h3>📊 Resultados Detallados</h3>
+                <div class="table-wrapper">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Segmento</th>
+                                <th>Ángulo (°)</th>
+                                <th>Puntuación</th>
+                                <th>Comentarios</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody">
+                            <!-- Se llena dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- AI Analysis -->
+            <div class="ai-analysis">
+                <h3>🧠 Análisis Descriptivo con IA</h3>
+                <div class="analysis-content">
+                    <div class="analysis-text" id="analysisText">
+                        Aquí aparecerá el análisis descriptivo generado por IA...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="recommendations">
+                <h3>💡 Recomendaciones</h3>
+                <div class="recommendations-content" id="recommendationsContent">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Section -->
+        <div class="error-section" id="errorSection" style="display: none;">
+            <div class="error-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3>Error en el Análisis</h3>
+            <p id="errorMessage">Ha ocurrido un error al procesar la imagen.</p>
+            <button class="btn-primary" onclick="resetAnalysis()">
+                <i class="fas fa-redo"></i>
+                Intentar de Nuevo
+            </button>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal" id="helpModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Ayuda - Método RULA</h3>
+                <button class="close-modal" onclick="closeHelp()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h4>¿Qué es RULA?</h4>
+                <p>RULA (Rapid Upper Limb Assessment) es un método de evaluación ergonómica que analiza la postura del cuerpo superior para determinar el nivel de riesgo.</p>
+                
+                <h4>Instrucciones:</h4>
+                <ol>
+                    <li>Sube una imagen de perfil de la persona trabajando</li>
+                    <li>Asegúrate de que la imagen muestre claramente los brazos, tronco y cuello</li>
+                    <li>La imagen debe ser de buena calidad y bien iluminada</li>
+                    <li>Espera a que se procese el análisis automáticamente</li>
+                </ol>
+                
+                <h4>Interpretación de Resultados:</h4>
+                <ul>
+                    <li><strong>Nivel 1-2:</strong> Postura aceptable</li>
+                    <li><strong>Nivel 3-4:</strong> Requiere investigación</li>
+                    <li><strong>Nivel 5-6:</strong> Cambios necesarios pronto</li>
+                    <li><strong>Nivel 7+:</strong> Cambios urgentes</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/rula.js') }}"></script>
+</body>
+</html>

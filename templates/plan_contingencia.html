@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Contingencia - UNMSM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/plan.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <a href="/" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            <span>Volver</span>
+        </a>
+        <h1>📋 Plan de Contingencia contra Incendios</h1>
+        <div class="header-actions">
+            <button class="download-btn" onclick="downloadPlan()">
+                <i class="fas fa-download"></i>
+                <span>Descargar PDF</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content-plan">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1>UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS</h1>
+                <h2>Escuela Profesional de Ingeniería de Seguridad y Salud en el Trabajo</h2>
+                <h3>Plan de contingencia contra riesgo de incendios</h3>
+                <div class="hero-image">
+                    <img src="{{ url_for('static', filename='images/plan.jpg') }}" alt="Plan de Contingencia">
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="plan-navigation">
+            <div class="nav-item active" onclick="showSection('introduccion')">
+                <i class="fas fa-info-circle"></i>
+                <span>Introducción</span>
+            </div>
+            <div class="nav-item" onclick="showSection('indice')">
+                <i class="fas fa-list"></i>
+                <span>Índice</span>
+            </div>
+            <div class="nav-item" onclick="showSection('presentacion')">
+                <i class="fas fa-presentation"></i>
+                <span>Presentación</span>
+            </div>
+            <div class="nav-item" onclick="showSection('empresa')">
+                <i class="fas fa-building"></i>
+                <span>Empresa</span>
+            </div>
+        </div>
+
+        <!-- Content Sections -->
+        <div class="content-sections">
+            <!-- Introducción -->
+            <section id="introduccion" class="content-section active">
+                <h2>Introducción</h2>
+                <div class="section-content">
+                    <p>
+                        La empresa Mg2, dedicada al desarrollo de actividades industriales, en los ámbitos del mecanizado, la maestranza, los afilados y la soldadura, cuenta con instalaciones especializadas donde se llevan a cabo procesos productivos de diversa complejidad.
+                    </p>
+                    <p>
+                        Con el fin de garantizar una respuesta oportuna, eficaz y estructurada frente a situaciones de emergencia, la empresa Mg2 ha elaborado el presente 
+                        <a href="https://docs.google.com/document/d/1iNIgApudO0AlFEPviQxyKA0msI1xVw00AfMfgZbMpMk/edit?usp=sharing" target="_blank" rel="noopener">
+                            Plan de Contingencia
+                        </a>. Este documento establece las directrices generales, la estructura organizativa, las funciones y responsabilidades asignadas, así como los procedimientos estratégicos necesarios para mitigar el impacto de posibles incidentes, salvaguardar la seguridad del personal, proteger los activos y asegurar la continuidad de las operaciones.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Índice -->
+            <section id="indice" class="content-section">
+                <h2>Índice</h2>
+                <div class="section-content">
+                    <ol class="indice-principal">
+                        <li class="desplegable" onclick="toggleSubmenu(this)">
+                            <span>Introducción</span>
+                        </li>
+                        <li class="desplegable" onclick="toggleSubmenu(this)">
+                            <span>Marco Legal</span>
+                        </li>
+                        <li class="desplegable" onclick="toggleSubmenu(this)">
+                            <span>Objetivos</span>
+                            <ol class="subindice">
+                                <li>Objetivo General</li>
+                                <li>Objetivo específico</li>
+                            </ol>
+                        </li>
+                        <li class="desplegable" onclick="toggleSubmenu(this)">
+                            <span>Alcance</span>
+                        </li>
+                        <li class="desplegable" onclick="toggleSubmenu(this)">
+                            <span>Datos generales de la empresa</span>
+                        </li>
+                        <li class="desplegable" onclick="toggleSubmenu(this)">
+                            <span>Organización de la brigada</span>
+                            <ol class="subindice">
+                                <li>Comité de seguridad</li>
+                                <li class="desplegable" onclick="toggleSubmenu(this)">
+                                    <span>Brigadas</span>
+                                    <ol class="subindice">
+                                        <li>Organigrama de la brigada</li>
+                                    </ol>
+                                </li>
+                            </ol>
+                        </li>
+                        <li class="desplegable" onclick="toggleSubmenu(this)">
+                            <span>Responsabilidades</span>
+                            <ol class="subindice">
+                                <li>Responsabilidad del jefe de brigada</li>
+                                <li>Responsabilidad del subjefe de brigada</li>
+                                <li>Responsabilidad de la brigada contra incendios</li>
+                                <li>Responsabilidad de la brigada de primeros auxilios</li>
+                                <li>Responsabilidad de la brigada de evacuación</li>
+                            </ol>
+                        </li>
+                        <li class="desplegable" onclick="toggleSubmenu(this)">
+                            <span>Planificación y preparación</span>
+                            <ol class="subindice">
+                                <li>Identificación de peligros</li>
+                                <li class="desplegable" onclick="toggleSubmenu(this)">
+                                    <span>Preparación y respuesta para casos de emergencia</span>
+                                    <ol class="subindice">
+                                        <li class="desplegable" onclick="toggleSubmenu(this)">
+                                            <span>Procedimiento de respuesta ante emergencia</span>
+                                            <ol class="subindice">
+                                                <li>Emergencia ante productos químicos (antes, durante y después)</li>
+                                                <li>Incendio en instalaciones (antes, durante y después)</li>
+                                                <li>Flujograma ante una emergencia</li>
+                                            </ol>
+                                        </li>
+                                    </ol>
+                                </li>
+                                <li class="desplegable" onclick="toggleSubmenu(this)">
+                                    <span>Recursos</span>
+                                    <ol class="subindice">
+                                        <li>Plano de evacuación</li>
+                                        <li>Equipos contra incendio</li>
+                                        <li>Equipos de primeros auxilios</li>
+                                        <li>Equipos de protección personal</li>
+                                        <li>Equipos de comunicación</li>
+                                    </ol>
+                                </li>
+                                <li class="desplegable" onclick="toggleSubmenu(this)">
+                                    <span>Mecanismos de activación</span>
+                                    <ol class="subindice">
+                                        <li>Sistema de comunicación</li>
+                                        <li>Canales de comunicación</li>
+                                        <li>Sistema de evacuación interna</li>
+                                        <li>Sistema de evacuación externa</li>
+                                        <li>Diagrama de flujo de activación del plan de contingencia</li>
+                                    </ol>
+                                </li>
+                                <li class="desplegable" onclick="toggleSubmenu(this)">
+                                    <span>Capacitación, entrenamiento y simulacros</span>
+                                    <ol class="subindice">
+                                        <li>Capacitación de las brigadas</li>
+                                        <li>Entrenamiento de las brigadas</li>
+                                        <li>Simulacros de las brigadas y trabajadores</li>
+                                    </ol>
+                                </li>
+                            </ol>
+                        </li>
+                        <li class="desplegable" onclick="toggleSubmenu(this)">
+                            <span>Evaluación de la emergencia</span>
+                            <ol class="subindice">
+                                <li>Evaluación del plan</li>
+                                <li>Evaluación de daños</li>
+                            </ol>
+                        </li>
+                        <li>Anexos</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Presentación -->
+            <section id="presentacion" class="content-section">
+                <h2>Presentación</h2>
+                <div class="section-content">
+                    <div class="presentation-item" onclick="toggleContent(this)">
+                        <h3>1. INTRODUCCIÓN</h3>
+                        <div class="content" style="display: none;">
+                            <p>El presente Plan de Contingencia contra Riesgo de Incendios ha sido elaborado por Mg2 Asociados S.A.C., con la finalidad de establecer un marco estructurado y sistemático para la gestión de emergencias relacionadas con incendios en sus instalaciones...</p>
+                        </div>
+                    </div>
+
+                    <div class="presentation-item" onclick="toggleContent(this)">
+                        <h3>2. MARCO LEGAL</h3>
+                        <div class="content" style="display: none;">
+                            <ol>
+                                <li>Ley de Seguridad y Salud en el Trabajo N° 29783.</li>
+                                <li>Ley N° 28551: Ley que establece la obligación de elaborar y presentar planos de contingencia.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="presentation-item" onclick="toggleContent(this)">
+                        <h3>3. OBJETIVO GENERAL</h3>
+                        <div class="content" style="display: none;">
+                            <p>Preservar la salud y la seguridad ocupacional de los trabajadores...</p>
+                        </div>
+                    </div>
+
+                    <div class="presentation-item" onclick="toggleContent(this)">
+                        <h3>4. OBJETIVO ESPECÍFICO</h3>
+                        <div class="content" style="display: none;">
+                            <ol>
+                                <li>Evaluar, analizar y prevenir los riesgos en el establecimiento.</li>
+                                <li>Proteger la salud de los trabajadores mediante un sistema de prevención de accidentes y enfermedades ocupacionales.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Empresa -->
+            <section id="empresa" class="content-section">
+                <h2>Empresa</h2>
+                <div class="section-content">
+                    <div class="empresa-info">
+                        <div class="empresa-item" onclick="toggleContent(this)">
+                            <h3>EMPRESA</h3>
+                            <div class="content" style="display: none;">
+                                <p>Información detallada de la empresa Mg2 Asociados S.A.C.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="empresa-links">
+                            <a href="https://docs.google.com/spreadsheets/d/1pnhL-ZBzgS5KlEMk96CeCBuIJc21D0GHsMDyqk8W6Ws/edit?usp=sharing" target="_blank" rel="noopener" class="link-card">
+                                <i class="fas fa-table"></i>
+                                <h4>IPERC</h4>
+                                <p>Matriz de identificación de peligros y evaluación de riesgos</p>
+                            </a>
+                            
+                            <a href="https://docs.google.com/document/d/1iNIgApudO0AlFEPviQxyKA0msI1xVw00AfMfgZbMpMk/edit?usp=sharing" target="_blank" rel="noopener" class="link-card">
+                                <i class="fas fa-cogs"></i>
+                                <h4>MÉTODOS ERGONÓMICOS</h4>
+                                <p>Documentación de métodos RULA y REBA</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/plan.js') }}"></script>
+</body>
+</html>

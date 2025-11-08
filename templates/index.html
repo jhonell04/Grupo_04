@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación Ergonómica Integral - UNMSM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Recursos del proyecto</h2>
+            <button class="close-btn" onclick="toggleSidebar()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="sidebar-content">
+            <!-- Documentos -->
+            <div class="section">
+                <h3>DOCUMENTOS</h3>
+                <div class="resource-card" onclick="abrirDocumento('PLAN DE CONTINGENCIA')">
+                    <div class="icon">
+                        <i class="fas fa-file-word"></i>
+                    </div>
+                    <div class="content">
+                        <h4>PLAN DE CONTINGENCIA</h4>
+                        <p>Documento operativo contra riesgo de incendio</p>
+                    </div>
+                </div>
+
+                <div class="resource-card" onclick="abrirDocumento('PEST')">
+                    <div class="icon">
+                        <i class="fas fa-file-word"></i>
+                    </div>
+                    <div class="content">
+                        <h4>PEST</h4>
+                        <p>Análisis político, económico, social y tecnológico</p>
+                    </div>
+                </div>
+                
+                <div class="resource-card excel-card" onclick="toggleExcelMenu(event)">
+                    <div class="icon">
+                        <i class="fas fa-file-excel"></i>
+                    </div>
+                    <div class="content">
+                        <h4>Excel</h4>
+                        <p>Matriz de evaluación ergonómica</p>
+                    </div>
+                    <div class="excel-arrow">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                
+                <!-- Menú desplegable de archivos Excel -->
+                <div class="excel-submenu" id="excelSubmenu" style="display: none;">
+                    {% for nombre, ruta in archivos_excel.items() %}
+                    <div class="excel-file-item" onclick="descargarExcel('{{ nombre }}', event)">
+                        <i class="fas fa-file-excel"></i>
+                        <span>{{ nombre }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="resource-card" onclick="abrirDocumento('AutoCAD')">
+                    <div class="icon">
+                        <i class="fas fa-drafting-compass"></i>
+                    </div>
+                    <div class="content">
+                        <h4>AutoCAD</h4>
+                        <p>Plano de distribución del puesto</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Programas -->
+            <div class="section">
+                <h3>PROGRAMAS</h3>
+                <div class="resource-card" onclick="abrirPrograma('rula')">
+                    <div class="icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="content">
+                        <h4>Método RULA</h4>
+                        <p>Calcula el nivel de acción ergonómica</p>
+                    </div>
+                </div>
+                
+                <div class="resource-card" onclick="abrirPrograma('reba')">
+                    <div class="icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <div class="content">
+                        <h4>Método REBA</h4>
+                        <p>Evalúa el riesgo postural general</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sidebar-footer">
+            <p>Los documentos se abren en una nueva pestaña.</p>
+            <p>Los programas se ejecutan en el navegador.</p>
+        </div>
+    </div>
+
+    <!-- Overlay para cerrar sidebar -->
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Contenido Principal -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <button class="menu-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+                <span>Menú</span>
+            </button>
+            <h1 class="main-title">MP Outsourcing Logistics</h1>
+            <div class="theme-toggle"></div>
+        </div>
+
+        <!-- Hero Card -->
+        <div class="hero-card">
+            <div class="image-carousel">
+                <div class="carousel-container">
+                    <div class="carousel-item active">
+                        <img src="{{ url_for('static', filename='images/facultad.png') }}" alt="Facultad">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="{{ url_for('static', filename='images/empresa.jpg') }}" alt="Trabajo Colaborativo">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="{{ url_for('static', filename='images/plan.jpg') }}" alt="Plan de Contingencia">
+                    </div>
+                </div>
+            </div>
+            <div class="hero-caption">
+                <span>Universidad Nacional Mayor de San Marcos</span>
+            </div>
+        </div>
+        
+        <!-- Info Panel -->
+        <div class="info-panel">
+            <h2 class="panel-title">INFORMACIÓN DEL PROYECTO</h2>
+
+            <div class="faculty-block">
+                <div class="faculty-text">
+                    FACULTAD DE<br>INGENIERÍA<br>INDUSTRIAL
+                </div>
+                <div class="faculty-logo">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo Facultad">
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>TÍTULO DEL PROYECTO</h3>
+                <p class="highlight">PLAN DE CONTINGENCIA</p>
+            </div>
+
+            <div class="info-section">
+                <h3>CURSO</h3>
+                <p>Prevención y Control de Riesgos Laborales y Ambientales</p>
+            </div>
+
+            <div class="info-section">
+                <h3>INTEGRANTES</h3>
+                <p class="highlight">Grupo 04</p>
+                <ul class="integrantes-list">
+                    <li>Bravo Ontón, Estefany - 22170102</li>
+                    <li>Cabello Wong, Aarón - 21170027</li>
+                    <li>Chambi Mamani, Anelhi - 22170104</li>
+                    <li>Quispe Manosalva, Karen - 22170116</li>
+                    <li>Rojas Gonzales, Mariana - 22170305</li>
+                    <li>Tito Flores, María - 22170288</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
